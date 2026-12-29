@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@font-face { font-family: "SN Latin"; src: url("./fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "SN Telugu"; src: url("./fonts/noto-sans-telugu-telugu-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+
+@theme {
+  --font-sans: "SN Latin", "SN Telugu", "Noto Sans Telugu", system-ui, sans-serif;
+  --radius-xl: .75rem; --radius-2xl: 1.1rem;
+  --color-navy: #041524;
+  --color-abyss: #0a2239;
+  --color-hi: #ffffff;
+  --color-ink: #e9f1f5;
+  --color-soft: #b3c6d1;
+  --color-teal: #74e2d3;
+  --color-teal-d: #a4efe4;
+  --color-act: #1a6a72;
+  --color-act-d: #15565e;
+  --color-aqua: rgb(116 226 211 / .16);
+  --color-foam: rgb(255 255 255 / .08);
+  --color-well: rgb(3 15 27 / .62);
+  --color-line: rgb(196 214 224 / .26);
+  --color-silver: #c4d0d8;
+  --color-red: #c4231b;
+  --color-coral: #ffa197;
+  --color-coral-l: rgb(214 48 38 / .26);
+  --color-sun: #ffd485;
+  --color-sun-l: rgb(224 150 30 / .2);
+  --color-ok: #8be8b4;
+  --color-ok-l: rgb(40 170 105 / .2);
+}
+
+@layer base {
+  /* Everything is measured in rem, so this one size fits the whole app to the window: 15px on a short laptop, 20px on a large screen. */
+  html { font-size: 16px; }
+  @media (max-width: 359px) { html { font-size: 14.5px; } }
+  @media (min-width: 1024px) { html { font-size: clamp(14px, min(1.17vw, 2.05vh), 22px); } }
+  html, body, #root { height: 100%; }
+  body { margin: 0; background: #041524; color: var(--color-ink); font-family: var(--font-sans); color-scheme: dark; font-size: 1.0625rem; line-height: 1.5; overflow: hidden; }
+  #root { position: relative; z-index: 0; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .6; }
+  option { background: #041524; color: #fff; }
+  :focus-visible { outline: 3px solid #ffb454; outline-offset: 2px; }
+  * { min-width: 0; }
+}
+@utility panel { background: linear-gradient(160deg, rgb(10 34 57 / .78), rgb(4 21 36 / .84)); border: 1px solid var(--color-line); box-shadow: 0 .9rem 2.4rem rgb(1 9 17 / .34), inset 0 1px 0 rgb(255 255 255 / .1); border-radius: 1.1rem; backdrop-filter: blur(12px); }
+@utility bar { background: rgb(4 21 36 / .86); backdrop-filter: blur(16px); }
+@utility btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.125rem; padding: 0.5rem 1.125rem; border-radius: .75rem; font-weight: 700; }
+@utility btn-main { background: linear-gradient(180deg, #237a84, #1a626a); color: #fff; border: 1px solid rgb(116 226 211 / .55); box-shadow: 0 .3rem .9rem rgb(1 9 17 / .3); &:hover { filter: brightness(1.12); } }
+@utility btn-line { background: rgb(255 255 255 / .07); color: #fff; border: 1px solid rgb(196 214 224 / .6); &:hover { background: rgb(255 255 255 / .15); } }
+@utility field { display: block; min-height: 3.25rem; width: 100%; border: 1px solid rgb(196 214 224 / .6); border-radius: .75rem; background: rgb(3 15 27 / .75); padding: 0 0.75rem; color: #fff; font-weight: 400; &::placeholder { color: #a9bcc8; } }
+
+@keyframes drop { 0% { opacity: 0; transform: translateY(-120%) scale(.96); } 60% { opacity: 1; transform: translateY(12px) scale(1.01); } 80% { transform: translateY(-5px); } 100% { transform: none; } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 1px rgb(255 190 90 / .7), 0 0 16px rgb(255 180 80 / .25); } 50% { box-shadow: 0 0 0 2px rgb(255 200 110 / 1), 0 0 38px rgb(255 180 80 / .6); } }
+@keyframes ring { 0%, 55%, 100% { transform: rotate(0); } 5%, 15%, 25% { transform: rotate(16deg); } 10%, 20%, 30% { transform: rotate(-16deg); } 38% { transform: rotate(7deg); } 45% { transform: rotate(-4deg); } }
+@keyframes pulse-ring { from { opacity: .7; transform: scale(.8); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+button { transition: background-color .15s, border-color .15s, transform .12s; }
+button:active:not(:disabled) { transform: scale(.98); }
+/* the microphone grows when it is live, and its glow follows the voice; --v is the level, 0 to 1 */
+.mic { box-shadow: 0 0 2.6rem rgb(142 226 216 / .38), 0 .5rem 1.8rem rgb(0 0 0 / .5); transition: transform .35s cubic-bezier(.2,.8,.2,1.2), background-color .2s; }
+.mic.live { transform: scale(1.14); }
+.mic.on { box-shadow: 0 0 calc(2.4rem + var(--v, 0) * 3.4rem) rgb(255 110 98 / .75), 0 .5rem 1.8rem rgb(0 0 0 / .5); }
+.halo { animation: pulse-ring 3.6s ease-out infinite; }
+.shell { animation: shell .7s ease-out; }
+@keyframes shell { from { opacity: 0; } }
+.rise { animation: rise .4s cubic-bezier(.2,.7,.2,1); } /* no fade: fading would switch off the glass blur */
+@keyframes rise { from { transform: translateY(14px); } }
+/* icons are sized in pixels, so they grow a step on large screens */
+@media (min-width: 1500px) and (min-height: 880px) { .lucide:not([class*="%"]) { zoom: 1.2; } }
+.enter { animation: enter .45s cubic-bezier(.2,.7,.2,1); }
+.pop { animation: drop .75s cubic-bezier(.25,.8,.3,1) both, glow 2.2s .7s ease-in-out infinite; }
+.bell { transform-origin: 50% 8%; animation: ring 2.2s ease-in-out infinite; }
+.bell-ring { animation: pulse-ring 2.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* the animated guide: the hand slides in, taps at 1.2 s, and what the tap causes appears after it. With reduced motion the finished picture shows. */
+.g-hand { position: absolute; z-index: 2; color: #fff; filter: drop-shadow(0 .3rem .5rem rgb(0 0 0 / .6)); animation: g-hand 1.2s cubic-bezier(.3,.7,.3,1) both, g-tap .4s 1.2s ease-in-out; }
+.g-ripple { position: absolute; left: -.55rem; top: -.75rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 3px solid #fff; opacity: 0; animation: g-ripple .7s 1.35s ease-out; }
+.g-press { animation: g-press .4s 1.25s ease-in-out; }
+.g-late { animation: g-late .4s 1.75s ease-out both; }
+.g-row { animation: g-late .4s ease-out both; }
+@keyframes g-hand { from { opacity: 0; transform: translate(3.5rem, 4rem); } }
+@keyframes g-tap { 50% { transform: scale(.82); } }
+@keyframes g-ripple { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: scale(1.8); } }
+@keyframes g-press { 50% { transform: scale(.93); filter: brightness(1.35); } }
+@keyframes g-late { from { opacity: 0; transform: translateY(.6rem); } }
