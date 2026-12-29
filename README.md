@@ -24,6 +24,9 @@ Ask about a government scheme by speaking. Find the missing papers, get the requ
 
 Government support for fishers often depends on forms, documents and written requests. That is hard to manage for someone who is more comfortable speaking than typing, especially in their own language.
 
+<img width="1600" height="765" alt="WhatsApp Image 2026-12-30 at 4 14 58 AM" src="https://github.com/user-attachments/assets/3949def1-4934-4b38-88f3-bc5e72636629" />
+
+
 ## What it does
 
 | | Feature | What the fisher gets |
