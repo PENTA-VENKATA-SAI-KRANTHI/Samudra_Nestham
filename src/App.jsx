@@ -52,6 +52,8 @@ const dateIn = (l, d) => new Date(d).toLocaleDateString(l === 'te' ? 'te-IN' : '
 
 export default function App() {
   const [s, set] = useStore(START);
+    const [splash, setSplash] = useState(true); // logo and name for two seconds when the site opens
+  useEffect(() => { const t = setTimeout(() => setSplash(false), 2000); return () => clearTimeout(t); }, []);
   const [wanted, setTab] = useState(hash), tab = resolve(s, wanted), main = !GATES.includes(tab);
   const [mode, setMode] = useState('idle'); // idle, listening, thinking, speaking
   const [heard, setHeard] = useState('');
@@ -243,6 +245,7 @@ export default function App() {
     add={() => { endPop(pop.test ? null : rest(pop.r.key, 864e5)); setFocusAdd(n => n + 1); go('reminders'); }} close={() => endPop(pop.test ? null : rest(pop.r.key, 864e5))} />;
 
   const note = <div role="status" className="pointer-events-none fixed inset-x-0 top-16 z-50 flex justify-center px-4">{toast && <p data-toast className="enter max-w-md rounded-xl border border-silver bg-navy px-4 py-3 text-center text-lg font-semibold text-white shadow-2xl">{toast}</p>}</div>;
+    if (splash) return <><Ocean line={0.82} spot={small ? 0.56 : 0.73} /><div data-splash className="enter fixed inset-0 z-10 flex flex-col items-center justify-center gap-5 px-6 pb-[30vh] text-center"><Logo size={small ? 132 : 168} /><h1 lang="en" className="text-4xl font-bold text-hi [text-shadow:0_2px_16px_#041524] md:text-6xl">Samudra Nestham</h1></div></>;
   if (!main) return <><Ocean line={small ? 0.8 : 0.66} spot={small ? 0.56 : 0.73} /><Onboard route={tab} s={s} set={set} l={l} next={go} notify={notify} aloud={aloud} finish={f => { setToast(''); saveForm(f); go('home'); }} />{note}</>;
 
   const badge = { checklist: s.cases.filter(c => c.profile === p.id && ['action', 'draft'].includes(c.status)).length, reminders: dueSoon(s, p).length };
