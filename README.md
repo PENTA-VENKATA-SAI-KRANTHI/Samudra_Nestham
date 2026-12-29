@@ -1,89 +1,192 @@
-# Samudra Nestham voice agent (prototype)
+<div align="center">
 
-React + Tailwind single-page app. All families, cases and sea readings are invented samples.
+# 🌊 Samudra Nestham
 
-Built for the Vignan Vizag Voice AI Hackathon. A fisher asks in Telugu, English or Tinglish, and the app checks the scheme,
-finds missing papers, writes the request letter and opens a case.
+### A voice assistant for fishing families, in Telugu, English and Tinglish
+
+Ask about a government scheme by speaking. Find the missing papers, get the request letter written, and open a case.
+
+![Status](https://img.shields.io/badge/status-prototype-orange)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8)
+![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-023430?logo=mongodb&logoColor=00ED64)
+![Voice](https://img.shields.io/badge/voice-Sarvam_AI-4F46E5)
+
+*Built for the Agentron Hackathon 2k26*
+
+[How it works](#how-it-works) · [Quick start](#quick-start) · [Deploy](#deploy) · [Architecture](#architecture)
+
+</div>
+
+> **Prototype notice:** all families, cases and sea readings are invented samples. See [what is simulated](#what-is-simulated).
+
+## The problem
+
+Government support for fishers often depends on forms, documents and written requests. That is hard to manage for someone who is more comfortable speaking than typing, especially in their own language.
+
+## What it does
+
+| | Feature | What the fisher gets |
+|---|---|---|
+| 🎙️ | **Voice conversation** | Ask in Telugu, English or Tinglish and hear the answer |
+| ✅ | **Scheme check** | Eligibility and missing papers, decided by written rules |
+| 📄 | **Document check** | A photo or PDF is read and checked against the scheme |
+| ✉️ | **Letters and cases** | A request letter and a case to follow up |
+| 📚 | **Scheme library** | 24 government schemes in three languages, with sources and check dates |
+| ⏰ | **Reminders** | Pop-ups with snooze and done, while the app is open |
+| 🌦️ | **Sea conditions** | Weather for the coast, from Open-Meteo |
+| 🆘 | **SOS** | Position, nearest Coast Guard station and ready-to-send messages |
+
+## Why you can trust the answers
+
+- **Rules decide eligibility, not AI.** The language model only handles questions the rules cannot place.
+- **Unknown stays unknown.** Anything not read or answered is shown as "Need to confirm".
+- **Keys stay on the server.** Nothing secret ships to the browser.
+- **Less data kept.** Phone numbers are not sent to the database, and document photos are not saved.
 
 ## How it works
 
-    Phone browser (React)  ->  /api/stt      ->  Sarvam Saaras: speech to text
-                           ->  rules engine  ->  eligibility, missing papers, letter, case
-                           ->  /api/ask      ->  Sarvam chat model, only for questions the rules cannot place
-                           ->  /api/tts      ->  Sarvam Bulbul: text to speech
-                           ->  /api/documents -> Sarvam Document AI: reads a paper, then the rules check it
-                           ->  /api/records  ->  MongoDB Atlas: profiles, queries, cases
+```mermaid
+flowchart LR
+    A[Fisher speaks] --> B[Sarvam Saaras<br/>speech to text]
+    B --> C{Rules engine}
+    C -->|matched| D[Eligibility, papers,<br/>letter, case]
+    C -->|not matched| E[Sarvam chat model]
+    D --> F[Sarvam Bulbul<br/>text to speech]
+    E --> F
+    D --> G[(MongoDB Atlas)]
+```
 
-## Run it on your computer
+| Layer | Technology |
+|---|---|
+| Frontend | React, Tailwind CSS, Vite |
+| Backend | Serverless functions on Vercel |
+| Speech | Sarvam Saaras and Bulbul |
+| Documents | Sarvam Document AI |
+| Database | MongoDB Atlas |
 
-    npm install
-    cp .env.example .env     # then add SARVAM_API_KEY and MONGODB_URI
-    npm run build
-    npm start                # http://localhost:3000
-    npm test                 # language, intent and full-conversation tests
+## Architecture
 
-Without keys the app still runs with the browser's own voice and saves on the phone only. `npm run dev` runs the screens without the backend.
+```mermaid
+flowchart TB
+    subgraph Phone[Phone browser]
+        UI[React app]
+        R[Rules engine]
+        UI <--> R
+    end
+    subgraph Server[Vercel serverless API]
+        STT["/api/stt"]
+        ASK["/api/ask"]
+        TTS["/api/tts"]
+        DOC["/api/documents"]
+        REC["/api/records"]
+    end
+    UI --> STT --> S[Sarvam Saaras]
+    UI --> ASK --> C[Sarvam chat model]
+    UI --> TTS --> B[Sarvam Bulbul]
+    UI --> DOC --> D[Sarvam Document AI]
+    UI --> REC --> M[(MongoDB Atlas)]
+```
 
-## Put it online
+Eligibility is decided by the rules engine in the app, and API keys stay on the server.
 
-1. Push this folder to GitHub. `.env` is ignored, so keys stay out.
-2. In Vercel choose Add New, Project, and import the repository. `vercel.json` already holds the settings.
-3. Add `SARVAM_API_KEY` and `MONGODB_URI` under Environment Variables, then deploy.
-4. Open `https://your-site/api/health`. It should say `"voice":"key_set"` and `"database":"ok"`.
+### Request flow
 
-## Backend
-- `api/`: one file per address: `health`, `stt`, `tts`, `ask`, `documents`, `records`.
-- `server/`: Sarvam calls, the MongoDB connection, input cleaning, and limits (150 calls a minute per address, 4,000 voice calls a day; a spoken reply is made in parts, one call each).
-- `src/lib/cloud.js`: how the page talks to the backend.
-- Keys stay on the server. Phone numbers are not sent to the database. Each phone holds a random key, only its hash is stored, and it opens only that phone's records. The demo OTP is not a real login.
+| Endpoint | Job |
+|---|---|
+| `/api/stt` | Sarvam Saaras: speech to text |
+| `/api/ask` | Sarvam chat model, only for questions the rules cannot place |
+| `/api/tts` | Sarvam Bulbul: text to speech |
+| `/api/documents` | Sarvam Document AI reads a paper, then the rules check it |
+| `/api/records` | MongoDB Atlas: profiles, queries, cases |
+| `/api/health` | Voice key and database status |
 
-## Where things are
-- `src/lib/language.js` detects Telugu, English or Tinglish in typed text. `src/lib/hear.js` does it for speech, and turns English that a Telugu recogniser wrote in Telugu letters back into English.
-- `src/lib/intents.js` is the intent parser.
-- `src/lib/agent.js` runs the 5-step conversation. `src/lib/rules.js` matches the scheme rules.
-- `src/lib/prompt.js` holds the model's instructions, `src/lib/llm.js` the optional model call. The model never decides eligibility.
-- `src/lib/voice.js` does listening, microphone level and speech.
-- `src/lib/data.js` holds the sample families, scheme facts with sources, and dates.
+The rules engine runs the eligibility check. The model never decides eligibility.
 
-## Document check
-- `src/tabs/Documents.jsx`: choose a scheme, add papers (JPG, PNG or PDF up to 4 MB), check what was read, see and hear the report, then a letter, a reminder or the source.
-- `src/lib/documents.js`: what the reader is asked for, how its answer is cleaned, and the report. `src/lib/rules.js` decides, not the AI. Anything not read or answered is shown as "Need to confirm".
-- Photos go to Sarvam to be read and stay in memory only. No photo, name or ID number from a paper is saved. Runs of eight or more digits are removed on the server.
-- "Try with sample documents" uses drawn, invented papers. They are read live when possible. If that fails a stored result is shown, labelled "Sample result".
+### Code map
 
-## Checking the speed
-Open the site with `?timing` at the end of the address and look at the browser console. Each spoken question prints how long speech to text, the reply and the first sound took. It never prints what was said.
+| Path | Contents |
+|---|---|
+| `api/` | One file per endpoint |
+| `server/` | Sarvam calls, MongoDB connection, input cleaning, limits |
+| `src/App.jsx` | Routes, weather bar, header, navigation, pop-ups |
+| `src/tabs/` | One file per screen. `Onboard.jsx` holds language, login and profile |
+| `src/components/` | Guide, ocean canvas, boat crew, mic rings, SOS, reminder pop-ups |
+| `src/lib/cloud.js` | How the page talks to the backend |
+| `src/lib/language.js`, `hear.js` | Language detection for text and speech |
+| `src/lib/intents.js` | Intent parser |
+| `src/lib/agent.js`, `rules.js` | Five-step conversation and scheme rules |
+| `src/lib/prompt.js`, `llm.js` | Model instructions and optional model call |
+| `src/lib/voice.js` | Listening, microphone level, speech |
+| `src/lib/data.js`, `library.js` | Sample families, scheme facts, scheme library |
+| `src/lib/documents.js` | Reader request, answer cleaning, report |
+| `src/lib/tracker.js`, `queries.js` | Scheme stages and question history |
+| `src/lib/sos.js`, `reminders.js`, `sea.js` | SOS, reminders, sea weather |
 
-## Screens
+### Privacy and limits
 
-First use goes `#language`, `#login`, `#intro`, `#guide`, `#persona`, then `#home`. The app opens at `#home` once a profile is saved. Other routes: `#schemes`, `#checklist`, `#reminders`, `#sea`, `#profile`, `#documents`, `#howto`. Everything is kept in localStorage under `samudra-nestham-voice-v1`, and queries and cases are also saved to MongoDB when the backend is set up.
+- Each phone holds a random key. Only its hash is stored, and it opens only that phone's records.
+- The demo OTP is not a real login.
+- Document photos (JPG, PNG or PDF up to 4 MB) go to Sarvam to be read and stay in memory only. No photo, name or ID number from a paper is saved.
+- Runs of eight or more digits are removed on the server.
+- Limits: 150 calls a minute per address and 4,000 voice calls a day. A spoken reply is made in parts, one call each.
 
-Below 768 px wide the app has a top bar (weather, profile) and four bottom buttons. From 768 px up it has a fixed left sidebar, and from 1024 px the conversation opens beside the microphone.
+### Behaviour notes
 
-- `src/App.jsx`: routes, weather bar, header, bottom navigation, pop-ups.
-- `src/tabs/`: one file per screen. `Onboard.jsx` holds language, phone and OTP, and profile.
-- `src/components/Guide.jsx`: the animated "How to use this app" guide.
-- `src/components/Ocean.jsx`: the canvas sea, sky and fish. `src/components/crew.js`: the boat and its crew, who throw the net when talk starts, leave it in the water while the reply is spoken, and haul it in with the catch afterwards.
-- `src/tabs/Checklist.jsx` and `src/lib/queries.js`: the list of questions the person asked, each with its latest answer and any letter or case that came from it.
-- `src/assets/logo.webp`: the logo.
-- `src/components/MicRings.jsx`: the rings around the microphone, shaped by the live sound wave. Waves follow the microphone level. It stays still when the phone asks for reduced motion.
-- `src/components/Sos.jsx` and `src/lib/sos.js`: countdown, position, nearest Coast Guard station, messages.
-- `src/components/ReminderPop.jsx` and `src/lib/reminders.js`: pop-ups, snooze, done, custom reminders.
-- `src/lib/tracker.js`: the five stages of each scheme, missing papers and blockers.
-- `src/lib/library.js`: 24 government schemes in three languages, each with its source and the date it was checked.
-- `src/lib/sea.js`: sea weather. A normal website reads Open-Meteo. Inside Claude the page asks Claude to search IMD, INCOIS and news, and shows numbers tagged Sample until that returns.
+- **Screens:** first use goes `#language`, `#login`, `#intro`, `#guide`, `#persona`, `#home`. Other routes: `#schemes`, `#checklist`, `#reminders`, `#sea`, `#profile`, `#documents`, `#howto`.
+- **Storage:** `localStorage` key `samudra-nestham-voice-v1`, plus MongoDB when the backend is set up.
+- **Layout:** bottom buttons below 768 px, sidebar from 768 px, side-by-side conversation from 1024 px.
+- **Language:** a Telugu screen moves to Tinglish when several English words are mixed in. Tinglish stays until Telugu is tapped or typed.
+- **Android:** mic waves follow recogniser events.
+- **Sample documents:** read live when possible, otherwise a stored result labelled "Sample result".
+- **Sea data:** a normal website reads Open-Meteo. Inside Claude, the page searches IMD, INCOIS and news, and shows numbers tagged Sample until results return.
+- **SOS receiver:** `VITE_SOS_ENDPOINT` can post the position to a receiver if an authority agrees to one.
+- **Speed check:** add `?timing` to the address and watch the browser console. What was said is never printed.
+
+## Quick start
+
+```bash
+git clone https://github.com/PENTA-VENKATA-SAI-KRANTHI/Samudra_Nestham.git
+cd Samudra_Nestham
+npm install
+cp .env.example .env     # add SARVAM_API_KEY and MONGODB_URI
+npm run build
+npm start                # http://localhost:3000
+```
+
+| Command | Purpose |
+|---|---|
+| `npm test` | Language, intent and full-conversation tests |
+| `npm run dev` | Screens only, without the backend |
+
+Without keys, the app still runs using the browser's own voice and saves on the phone only. The demo OTP is `123456`.
+
+## Deploy
+
+1. Import this repository in Vercel (**Add New → Project**). `vercel.json` holds the settings.
+2. Add `SARVAM_API_KEY` and `MONGODB_URI` under **Environment Variables**, then deploy.
+3. Open `/api/health` on your site. It should report `"voice":"key_set"` and `"database":"ok"`.
 
 ## What is simulated
 
-- The OTP is always 123456. No SMS is sent.
-- SOS marks the family SMS and WhatsApp as sent without sending them. The buttons below open the real apps with the message ready.
-- The Coast Guard is not alerted by the app, because there is no public system that accepts it. The app opens the dialler with the real 1554 number, so do not press Call in a demo. `VITE_SOS_ENDPOINT` can post the position to a receiver if an authority agrees to one.
-- Without GPS, a sample position near the chosen district is used and labelled. GPS needs HTTPS (or localhost).
-- Some reminder dates are suggested by the app and say so.
+| Area | In this prototype |
+|---|---|
+| Login | The OTP is always `123456`. No SMS is sent. |
+| SOS messages | Family SMS and WhatsApp are marked as sent but **not sent**. Buttons open the real apps with the message ready. |
+| Coast Guard | **Not alerted by the app.** It opens the dialler with the real 1554 number, so do not press Call in a demo. |
+| Location | Without GPS, a labelled sample position is used. GPS needs HTTPS or localhost. |
+| Data | Families, cases and sea readings are invented. Some reminder dates are suggestions and are labelled. |
 
 ## Known limits
-- The whole screen follows the language spoken or typed. Desktop Chrome and Edge (135 or later) run a Telugu and an English recogniser together on one microphone track. Other browsers run one: Telugu, or English when the screen is in English, and it switches to Telugu and asks again if it could not follow.
-- Spoken Telugu and spoken Tinglish sound the same. A Telugu screen moves to Tinglish when several English words are mixed in; a Tinglish screen stays Tinglish until Telugu is tapped or typed.
-- Tinglish replies are spoken with a Telugu voice from the Telugu wording.
-- On Android the waves follow the recogniser's events, because only one part of the page can use the microphone at once.
-- Reminders pop up only while the app is open.
+
+- Running Telugu and English recognition together needs desktop Chrome or Edge 135 or later. Other browsers use one language at a time.
+- Spoken Telugu and spoken Tinglish sound the same, so the app may need a tap to pick the right one.
+- Tinglish replies are spoken with a Telugu voice.
+- Reminders appear only while the app is open.
+
+## Team Members
+
+- Jyoshna Yallapu
+- Kiranmai Gangotree Yellapu
+- Bhavya Sri Yalamanchi
+- [Penta Venkata Sai Kranthi](https://github.com/PENTA-VENKATA-SAI-KRANTHI)
