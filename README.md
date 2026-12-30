@@ -25,24 +25,25 @@ Ask about a government scheme by speaking. Find the missing papers, get the requ
 Government support for fishers often depends on forms, documents and written requests. That is hard to manage for someone who is more comfortable speaking than typing, especially in their own language.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/3949def1-4934-4b38-88f3-bc5e72636629" width="19%" alt="Screenshot 1" />
-  <img src="https://github.com/user-attachments/assets/40e10ed8-46b6-4416-808c-7d0d9fcd77b1" width="19%" alt="Screenshot 2" />
-  <img src="https://github.com/user-attachments/assets/17185c3a-9175-4340-ac22-e3bc31e5b0e7" width="19%" alt="Screenshot 3" />
-  <img src="https://github.com/user-attachments/assets/d28568e9-d53f-4782-9330-7beb058a375e" width="19%" alt="Screenshot 4" />
-  <img src="https://github.com/user-attachments/assets/57936033-4d0f-40ba-be7e-7c94b170306f" width="19%" alt="Screenshot 5" />
+  <img src="https://github.com/user-attachments/assets/3949def1-4934-4b38-88f3-bc5e72636629" width="32%" alt="Screenshot 1" />
+  <img src="https://github.com/user-attachments/assets/40e10ed8-46b6-4416-808c-7d0d9fcd77b1" width="32%" alt="Screenshot 2" />
+  <img src="https://github.com/user-attachments/assets/17185c3a-9175-4340-ac22-e3bc31e5b0e7" width="32%" alt="Screenshot 3" />
 
-  <img src="https://github.com/user-attachments/assets/861739ca-4a50-4490-9ddd-daefc2083980" width="19%" alt="Screenshot 6" />
-  <img src="https://github.com/user-attachments/assets/c3e75f8a-d4fe-4881-9131-aa5ec5fd3802" width="19%" alt="Screenshot 7" />
-  <img src="https://github.com/user-attachments/assets/b29e101b-1d33-4d22-b8fd-9e57ff027b0b" width="19%" alt="Screenshot 8" />
-  <img src="https://github.com/user-attachments/assets/6f3f1fc1-0050-442b-a8d8-560e849f1e77" width="19%" alt="Screenshot 9" />
-  <img src="https://github.com/user-attachments/assets/adfe48d1-4cf5-4769-a06d-6e8f5f4e12a5" width="19%" alt="Screenshot 10" />
+  <img src="https://github.com/user-attachments/assets/d28568e9-d53f-4782-9330-7beb058a375e" width="32%" alt="Screenshot 4" />
+  <img src="https://github.com/user-attachments/assets/57936033-4d0f-40ba-be7e-7c94b170306f" width="32%" alt="Screenshot 5" />
+  <img src="https://github.com/user-attachments/assets/861739ca-4a50-4490-9ddd-daefc2083980" width="32%" alt="Screenshot 6" />
 
-  <img src="https://github.com/user-attachments/assets/6bffde5d-2b2f-40ec-9e96-c181e73fa22a" width="19%" alt="Screenshot 11" />
-  <img src="https://github.com/user-attachments/assets/84bd6709-6969-449e-887e-e3a2b7dcab16" width="19%" alt="Screenshot 12" />
-  <img src="https://github.com/user-attachments/assets/ce4df5cc-e6ba-41a3-b135-e9a6eb709114" width="19%" alt="Screenshot 13" />
-  <img src="https://github.com/user-attachments/assets/ec09d41b-00c6-4d3b-8c31-5edce28bdf96" width="19%" alt="Screenshot 14" />
+  <img src="https://github.com/user-attachments/assets/c3e75f8a-d4fe-4881-9131-aa5ec5fd3802" width="32%" alt="Screenshot 7" />
+  <img src="https://github.com/user-attachments/assets/b29e101b-1d33-4d22-b8fd-9e57ff027b0b" width="32%" alt="Screenshot 8" />
+  <img src="https://github.com/user-attachments/assets/6f3f1fc1-0050-442b-a8d8-560e849f1e77" width="32%" alt="Screenshot 9" />
+
+  <img src="https://github.com/user-attachments/assets/adfe48d1-4cf5-4769-a06d-6e8f5f4e12a5" width="32%" alt="Screenshot 10" />
+  <img src="https://github.com/user-attachments/assets/6bffde5d-2b2f-40ec-9e96-c181e73fa22a" width="32%" alt="Screenshot 11" />
+  <img src="https://github.com/user-attachments/assets/84bd6709-6969-449e-887e-e3a2b7dcab16" width="32%" alt="Screenshot 12" />
+
+  <img src="https://github.com/user-attachments/assets/ce4df5cc-e6ba-41a3-b135-e9a6eb709114" width="32%" alt="Screenshot 13" />
+  <img src="https://github.com/user-attachments/assets/ec09d41b-00c6-4d3b-8c31-5edce28bdf96" width="32%" alt="Screenshot 14" />
 </p>
-
 
 ## What it does
 
